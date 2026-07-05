@@ -1,0 +1,214 @@
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+
+public class HotelBookingSystem extends JFrame implements ActionListener {
+
+    JButton bookBtn, cancelBtn, availabilityBtn;
+
+    JTextArea display;
+
+    String[] roomType = {
+            "Standard",
+            "Standard",
+            "Deluxe",
+            "Deluxe",
+            "Suite"
+    };
+
+    boolean[] booked = {
+            false,
+            false,
+            false,
+            false,
+            false
+    };
+
+    public HotelBookingSystem() {
+
+        setTitle("Hotel Booking System");
+        setSize(700,500);
+        setLocationRelativeTo(null);
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+
+        JPanel top = new JPanel();
+
+        top.setBackground(new Color(30,144,255));
+
+        JLabel title = new JLabel("HOTEL BOOKING SYSTEM");
+
+        title.setForeground(Color.WHITE);
+        title.setFont(new Font("Arial",Font.BOLD,24));
+
+        top.add(title);
+
+        display = new JTextArea();
+
+        display.setEditable(false);
+
+        display.setFont(new Font("Monospaced",Font.PLAIN,16));
+
+        JScrollPane scroll = new JScrollPane(display);
+
+        JPanel bottom = new JPanel();
+
+        bottom.setBackground(new Color(220,220,220));
+
+        availabilityBtn = new JButton("Check Availability");
+        bookBtn = new JButton("Book Room");
+        cancelBtn = new JButton("Cancel Booking");
+
+        availabilityBtn.addActionListener(this);
+        bookBtn.addActionListener(this);
+        cancelBtn.addActionListener(this);
+
+        bottom.add(availabilityBtn);
+        bottom.add(bookBtn);
+        bottom.add(cancelBtn);
+
+        add(top,BorderLayout.NORTH);
+        add(scroll,BorderLayout.CENTER);
+        add(bottom,BorderLayout.SOUTH);
+
+        display.append("Welcome to Hotel Booking System\n\n");
+        display.append("Click 'Check Availability' to view rooms.\n");
+
+        setVisible(true);
+    }
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+
+        if(e.getSource()==availabilityBtn){
+
+            display.setText("");
+
+            display.append("ROOM STATUS\n\n");
+
+            for(int i=0;i<5;i++){
+
+                display.append(
+                        "Room "
+                        +(i+1)
+                        +"   "
+                        +roomType[i]
+                        +"   "
+                        +(booked[i] ? "BOOKED":"AVAILABLE")
+                        +"\n"
+                );
+            }
+
+        }
+        else if(e.getSource()==bookBtn){
+
+            String input = JOptionPane.showInputDialog(
+                    this,
+                    "Enter Room Number (1-5)");
+
+            if(input==null)
+                return;
+
+            try{
+
+                int room = Integer.parseInt(input);
+
+                if(room<1 || room>5){
+
+                    JOptionPane.showMessageDialog(
+                            this,
+                            "Invalid Room Number");
+
+                    return;
+                }
+
+                if(booked[room-1]){
+
+                    JOptionPane.showMessageDialog(
+                            this,
+                            "Room Already Booked");
+
+                }else{
+
+                    booked[room-1]=true;
+
+                    JOptionPane.showMessageDialog(
+                            this,
+                            "Room "+room+" Booked Successfully");
+
+                }
+
+            }catch(Exception ex){
+
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Enter Numbers Only");
+
+            }
+
+        }
+
+        else if(e.getSource()==cancelBtn){
+
+            String input = JOptionPane.showInputDialog(
+                    this,
+                    "Enter Room Number (1-5)");
+
+            if(input==null)
+                return;
+
+            try{
+
+                int room = Integer.parseInt(input);
+
+                if(room<1 || room>5){
+
+                    JOptionPane.showMessageDialog(
+                            this,
+                            "Invalid Room Number");
+
+                    return;
+                }
+
+                if(!booked[room-1]){
+
+                    JOptionPane.showMessageDialog(
+                            this,
+                            "Room is not booked");
+
+                }else{
+
+                    booked[room-1]=false;
+
+                    JOptionPane.showMessageDialog(
+                            this,
+                            "Booking Cancelled");
+
+                }
+
+            }catch(Exception ex){
+
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Enter Numbers Only");
+
+            }
+
+        }
+
+    }
+    public static void main(String[] args) {
+
+        SwingUtilities.invokeLater(new Runnable() {
+
+            @Override
+            public void run() {
+
+                new HotelBookingSystem();
+
+            }
+
+        });
+
+    }
+
+}
